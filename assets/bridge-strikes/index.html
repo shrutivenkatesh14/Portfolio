@@ -3,7 +3,7 @@
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Bridge Strikes, live analysis — Shruti Venkatesh</title>
-<meta name="description" content="Which low NYC bridges should be fixed first? A Python look at 943 truck strikes, tested against past years.">
+<meta name="description" content="Which low NYC bridges should be fixed first? A Python and Excel look at 943 truck strikes, tested against past years.">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
@@ -80,6 +80,20 @@ The data does not say exactly what the direction column means.</p>
 </div></section>
 
 <section><div class="wrap">
+<h2 class="mt-0">I rebuilt the test in Excel</h2>
+<p class="max-w">I first built this in Python. Then I rebuilt the whole test in Excel, so you can check every number in a spreadsheet and change it yourself.</p>
+<ul class="limits max-w">
+<li>Merging duplicate bridge IDs: a distance grid in meters for every pair of IDs. Two IDs on the same street within 30 meters become one bridge (<code>MINIFS</code>). It gives the same 140 IDs and 128 bridges as the Python code.</li>
+<li>Strikes per bridge per year: <code>COUNTIFS</code>.</li>
+<li>The test: for each year from 2016 to 2025, <code>RANK</code> with a <code>COUNTIF</code> tiebreak picks the top bridges from earlier years only, then I count that year's strikes at them. It matches the chart above: 46% for 10 bridges, 8% at random.</li>
+<li>A dropdown for 5, 10 or 20 bridges, and a chart of the results.</li>
+<li>Two PivotTables: strikes by roadway and by year, split by truck route or not. Three roadways, Belt Parkway, FDR Drive and Hutchinson River Parkway, account for 59% of all strikes.</li>
+</ul>
+<p class="max-w">Still done in Python before the workbook: finding the 10 bad map points, filling the 8 missing bridge IDs and clearing 3 wrong ones.
+<a href="Bridge_Strikes_Excel_Analysis.xlsx">Download the Excel workbook</a></p>
+</div></section>
+
+<section><div class="wrap">
 <h2 class="mt-0">What the data cannot tell you</h2>
 <ul class="limits max-w">
 <li>The file has no bridge height, truck type, damage, cost or traffic count. So I cannot give rates or savings.</li>
@@ -90,7 +104,7 @@ The data does not say exactly what the direction column means.</p>
 <li>I did not use machine learning. With 943 reports and only a location to go on, a model would not be trustworthy.</li>
 </ul>
 <p class="max-w">Data: NYC Open Data, NYC Bridge Strike Data (jdn9-td9w), downloaded Nov 6, 2026. Every cleaning step is written down in the code.
-<a href="phase1.py">phase1.py</a> · <a href="phase1b.py">phase1b.py</a> · <a href="build_page.py">build_page.py</a> · <a href="bridge_strikes_clean.csv">clean data</a> · <a href="cleaning_log.txt">cleaning log</a></p>
+<a href="phase1.py">phase1.py</a> · <a href="phase1b.py">phase1b.py</a> · <a href="build_page.py">build_page.py</a> · <a href="bridge_strikes_clean.csv">clean data</a> · <a href="Bridge_Strikes_Excel_Analysis.xlsx">Excel workbook</a> · <a href="cleaning_log.txt">cleaning log</a></p>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-row"><span>© 2026 Shruti Venkatesh. Data: NYC Open Data.</span><a href="../../projects.html">Back to the collection</a></div></footer>
